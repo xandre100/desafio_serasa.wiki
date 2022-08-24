@@ -6,3 +6,13 @@ Como sugestão, você poderia usar:
 > Tópicos que consideramos relevantes:  
 > Testes unitários Estrutura de código / Boas práticas de Software Engineering e Data Engineering Modelagem dimensional 
 
+Fluxo de carga de dados:
+
+O fluxo de carga de dados será orquestrado seguindo a estrutura abaixo:
+
+![image](https://user-images.githubusercontent.com/21175816/186541998-2a141597-8310-420c-a285-2a3b18fe8b2d.png)
+
+A solução pode ser disponibilizada na cloud da microsoft azure, utilizando-se de um datafactory para a orquestração dos pipelines de dados de acordo com o fluxo disponibilizado acima, o databricks como solução de ELT, servindo os arquivos parquet gerados no fluxo de "Gold Tables", já entregando as fatos e dimensões para serem modelado no analysis services e consumidos por ferramentas de visualização como powerbi ou tableau.
+
+
+
