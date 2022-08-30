@@ -18,6 +18,13 @@ A solução pode ser disponibilizada na cloud da microsoft azure, utilizando-se 
 
 ![image](https://user-images.githubusercontent.com/21175816/186543573-a1b7df9c-548a-4050-9723-06c7748524c6.png)
 
+**Landscape da orquestração proposta:**
+
+Foram estudadas duas opções de orquestração. Uma que unifica todos os notebooks em uma única execução e a segunda, que optei por manter, pois facilita a visualização do fluxo completo e possíveis falhas que possam vir a ocorrer ao longo do processamento. 
+
+![image](https://user-images.githubusercontent.com/21175816/187554820-cbec77d9-6818-466b-a0fd-35e9dc05630a.png)
+
+
 **Datamart Desafio Serasa:**
 
 O objetivo inicial com esta modelagem foi a de entregar uma fato que contém todos os atributos obtidos no fluxo de geração "SILVER", e algumas tabelas fato já agregadas de forma a diminuir o processamento na disponibilização para o usuário final em suas ferramentas de visualização.
@@ -26,7 +33,7 @@ O objetivo inicial com esta modelagem foi a de entregar uma fato que contém tod
 
 **Pontos de Melhoria:**
 * Utilização de secrets para ocultar as credenciais de autenticação do twitter.
-* Descobri no final da modelagem dos dados da API um atributo chamado "Place" que disponibiliza as coordenadas permitindo a possibilidade de análises por geolocalização dos tweets postados pelos usuários. 
+* Descobri no final da modelagem dos dados da API o atributo "**Place**" que disponibiliza as coordenadas permitindo a geração de análises por geolocalização dos tweets postados pelos usuários. 
 * Apesar de ter conseguido implementar a rotina que promove o fluxo de orquestração no Airflow, como sugerido, não consegui configurá-lo corretamente na plataforma.
 
 
