@@ -12,7 +12,7 @@ O fluxo de carga de dados será orquestrado seguindo a estrutura abaixo:
 
 ![image](https://user-images.githubusercontent.com/21175816/186541998-2a141597-8310-420c-a285-2a3b18fe8b2d.png)
 
-A solução pode ser disponibilizada na cloud da microsoft azure, utilizando-se de um datafactory para a orquestração dos pipelines de dados de acordo com o fluxo disponibilizado acima. O databricks como solução de ELT, servindo os arquivos parquet gerados no fluxo de "Gold Tables", entregando as fatos e dimensões para que sejam gerados os indicadores que se façam necessários no analysis services e consumidos por ferramentas de visualização como **powerbi **ou **tableau**.
+A solução pode ser disponibilizada na cloud da microsoft azure, utilizando-se de um datafactory para a orquestração dos pipelines de dados de acordo com o fluxo disponibilizado acima. O databricks como solução de ELT, promovendo uma carga incremental no fluxo de "**Silver Tables**" e gerando um datamart a partir de arquivos parquet gerados no fluxo de "**Gold Tables**", entregando as fatos e dimensões para que sejam criados os indicadores que se façam necessários no analysis services e consumidos por ferramentas de visualização como **powerbi** ou **tableau**.
 
 **Landscape da solução proposta:**
 
@@ -22,7 +22,7 @@ A solução pode ser disponibilizada na cloud da microsoft azure, utilizando-se 
 
 O objetivo inicial com esta modelagem foi a de entregar uma fato que contém todos os atributos obtidos no fluxo de geração "SILVER", e algumas tabelas fato já agregadas de forma a diminuir o processamento na disponibilização para o usuário final em suas ferramentas de visualização.
 
-![image](https://user-images.githubusercontent.com/21175816/186545104-13039fe9-829b-4de0-9e7e-140964855a7e.png)
+![image](https://user-images.githubusercontent.com/21175816/187553878-528ff8de-f237-40e6-9dc3-a0c2749331c9.png)
 
 **Pontos de Melhoria:**
 * Utilização de secrets para ocultar as credenciais de autenticação do twitter.
