@@ -1,10 +1,22 @@
-Neste case, você precisa implementar uma solução que:  
-Consiga buscar tweets com uma determinada “**HashTag**”, por exemplo, covid19. Armazenar os resultados em um datalake (de preferência no formato Parquet) Criar a modelagem dimensional dos dados para serem consumidos pela área de DataViz.
-Como sugestão, você poderia usar: 
-* _Spark – Para extração, escrita e consolidação_
-* _Airflow – Orquestração do processamento_
-* _Tópicos que consideramos relevantes:_
-  _Testes unitários Estrutura de código / Boas práticas de Software Engineering e Data Engineering Modelagem dimensional_
+Essa fase terá dois momentos, o primeiro será a realização do exercício e estruturação da solução em uma apresentação com até 5 slides (fique à vontade para adicionar exemplos do código) e o segundo será a apresentação da solução para o time técnico. Seguem as instruções: 
+Implemente uma solução que: 
+• Consiga buscar tweets com uma determinada “HashTag”, por exemplo, covid19. 
+• Armazenar os resultados em formato Parquet 
+• Criar um Data Lake para que seja possível consolidar dados analíticos por hashtag e posteriormente consultar informações coletadas de forma batch / online. 
+ 
+Recomendamos a utilização das seguintes tecnologias:   
+• Spark – Para extração, escrita e consolidação 
+• Airflow – Orquestração do processamento 
+• Docker / Compose – Para deploy da aplicação 
+ 
+Testes/Tópicos que consideramos importantes: 
+• Organização 
+• Testes automatizados 
+• Boas práticas de Data Engineering 
+• Arquitetura 
+•  Solução para Deploy em produção 
+• Criatividade 
+
 
 **Fluxo de carga de dados:**
 
@@ -20,9 +32,15 @@ A solução pode ser disponibilizada na cloud da microsoft azure, utilizando-se 
 
 **Landscape da orquestração proposta:**
 
-Foram estudadas duas opções de orquestração. Uma que unifica todos os notebooks em uma única execução e a segunda, que optei por manter, pois facilita a visualização do fluxo completo e possíveis falhas que possam vir a ocorrer ao longo do processamento. 
+Foram estudadas algumas opções de orquestração: 
+No Datafactory Studio, utilizando-se de triggers para o agendamento dos processos comunicando-se a partir de linked services com a workspace do databricks.  
 
 ![image](https://user-images.githubusercontent.com/21175816/187554820-cbec77d9-6818-466b-a0fd-35e9dc05630a.png)
+
+E a escolhida para este estudo, foi o uso de um workflow dentro da própria plataforma do databricks, agendado para executar a cada 15 minutos, unificando a solução em um único lugar.
+
+![image](https://user-images.githubusercontent.com/21175816/202583160-76f872ad-f645-4c43-8094-d28503dda7e5.png)
+
 
 
 **Datamart Desafio Serasa:**
